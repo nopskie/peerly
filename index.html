@@ -316,9 +316,22 @@
   <div id="editModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
     <div class="glass-modal">
       <div class="modal-header">
-        <h3 id="editModalTitle">Update Username</h3>
+        <h3 id="editModalTitle">Update Profile</h3>
       </div>
       <form id="editAccountForm" class="auth-form" novalidate>
+        <div class="input-group">
+            <span class="input-icon">
+              <iconify-icon icon="solar:user-circle-linear" width="20"></iconify-icon>
+            </span>
+            <input
+              type="text"
+              id="editNicknameInput"
+              placeholder="Nickname"
+              autocomplete="off"
+              maxlength="30"
+              required
+            />
+          </div>
         <div class="input-group">
           <span class="input-icon">
             <iconify-icon icon="solar:mention-circle-linear" width="20"></iconify-icon>
