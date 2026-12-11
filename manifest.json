@@ -1,0 +1,19 @@
+{
+  "name": "Peerly",
+  "short_name": "Peerly",
+  "description": "Connect and build mutuals across Instagram and LinkedIn with students from universities across Indonesia.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090616",
+  "theme_color": "#8b5cf6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
