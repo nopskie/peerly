@@ -276,6 +276,7 @@ const btnLogout = document.getElementById("btnLogout");
 
 const editModal = document.getElementById("editModal");
 const editAccountForm = document.getElementById("editAccountForm");
+const editNicknameInput = document.getElementById("editNicknameInput");
 const editUsernameInput = document.getElementById("editUsernameInput");
 const editLinkedinInput = document.getElementById("editLinkedinInput");
 const editFormError = document.getElementById("editFormError");
@@ -1485,6 +1486,7 @@ mutualGrid.addEventListener("click", async (e) => {
 // ===== UPDATE ACCOUNT MODAL =====
 btnEditAccount.addEventListener("click", () => {
   if (!activeUser) return;
+  editNicknameInput.value = activeUser.nickname || "";
   editUsernameInput.value = activeUser.username;
   editLinkedinInput.value = activeUser.linkedin || "";
   editFormError.textContent = "";
@@ -1500,8 +1502,14 @@ editAccountForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!activeUser) return;
 
+  const cleanedNickname = editNicknameInput.value.trim();
   const cleaned = sanitizeUsername(editUsernameInput.value);
   const cleanedLinkedin = sanitizeLinkedinUsername(editLinkedinInput.value);
+
+  if (!cleanedNickname) {
+  editFormError.textContent = "Nickname cannot be empty.";
+  return;
+}
 
   if (!cleaned) {
     editFormError.textContent = "Username cannot be empty.";
@@ -1528,6 +1536,7 @@ editAccountForm.addEventListener("submit", async (e) => {
 
   try {
     await updateDoc(doc(db, "users", activeUser.uid), {
+      nickname: cleanedNickname,
       username: cleaned,
       usernameLower: cleaned.toLowerCase(),
       linkedin: cleanedLinkedin,
